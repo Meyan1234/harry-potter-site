@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فیلم‌های هری پاتر</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="hero compact"><h1>تمام فیلم‌های هری پاتر</h1><nav><a href="index.html">خانه</a><a href="movies.html">فیلم‌ها</a><a href="characters.html">شخصیت‌ها</a></nav></header>
+<main class="container"><p class="intro">فهرست هشت فیلم هری پاتر</p><section class="movie-grid">
+<article class="movie-card">
+      <div class="movie-number">فیلم 1</div><h2>هری پاتر و سنگ جادو</h2>
+      <p class="english-title">Harry Potter and the Philosopher's Stone</p>
+      <div class="actions">
+        <a class="button" href="videos/movie1.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie1.mp4" download="movie1.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 2</div><h2>هری پاتر و تالار اسرار</h2>
+      <p class="english-title">Harry Potter and the Chamber of Secrets</p>
+      <div class="actions">
+        <a class="button" href="videos/movie2.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie2.mp4" download="movie2.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 3</div><h2>هری پاتر و زندانی آزکابان</h2>
+      <p class="english-title">Harry Potter and the Prisoner of Azkaban</p>
+      <div class="actions">
+        <a class="button" href="videos/movie3.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie3.mp4" download="movie3.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 4</div><h2>هری پاتر و جام آتش</h2>
+      <p class="english-title">Harry Potter and the Goblet of Fire</p>
+      <div class="actions">
+        <a class="button" href="videos/movie4.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie4.mp4" download="movie4.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 5</div><h2>هری پاتر و محفل ققنوس</h2>
+      <p class="english-title">Harry Potter and the Order of the Phoenix</p>
+      <div class="actions">
+        <a class="button" href="videos/movie5.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie5.mp4" download="movie5.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 6</div><h2>هری پاتر و شاهزاده دورگه</h2>
+      <p class="english-title">Harry Potter and the Half-Blood Prince</p>
+      <div class="actions">
+        <a class="button" href="videos/movie6.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie6.mp4" download="movie6.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 7</div><h2>هری پاتر و یادگاران مرگ - قسمت اول</h2>
+      <p class="english-title">Harry Potter and the Deathly Hallows – Part 1</p>
+      <div class="actions">
+        <a class="button" href="videos/movie7.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie7.mp4" download="movie7.mp4">دانلود</a>
+      </div>
+    </article>\n<article class="movie-card">
+      <div class="movie-number">فیلم 8</div><h2>هری پاتر و یادگاران مرگ - قسمت دوم</h2>
+      <p class="english-title">Harry Potter and the Deathly Hallows – Part 2</p>
+      <div class="actions">
+        <a class="button" href="videos/movie8.mp4" target="_blank">تماشا</a>
+        <a class="button secondary download-link" href="videos/movie8.mp4" download="movie8.mp4">دانلود</a>
+      </div>
+    </article>
+</section></main><footer>دنیای جادویی هری پاتر</footer>
+<script>
+document.addEventListener('click', async function(event) {
+  const link = event.target.closest('a.download-link');
+  if (!link) return;
+  event.preventDefault();
+  const url = link.getAttribute('href');
+  const filename = link.getAttribute('download') || url.split('/').pop();
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Download failed');
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const temp = document.createElement('a');
+    temp.href = blobUrl;
+    temp.download = filename;
+    document.body.appendChild(temp);
+    temp.click();
+    temp.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+  } catch (error) {
+    // Fallback for preview environments that block fetch.
+    window.location.href = url;
+  }
+});
+</script></body></html>
